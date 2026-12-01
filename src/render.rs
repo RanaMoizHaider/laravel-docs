@@ -43,12 +43,7 @@ pub fn render(markdown: &str, base: &str, current: &str) -> Rendered {
 
     while index < events.len() {
         match &events[index] {
-            Event::Start(Tag::Heading {
-                level,
-                id,
-                classes,
-                attrs,
-            }) => {
+            Event::Start(Tag::Heading { level, id, .. }) => {
                 let mut text = String::new();
                 let mut inner = index + 1;
                 while inner < events.len() && !matches!(events[inner], Event::End(TagEnd::Heading(_))) {
@@ -76,8 +71,9 @@ pub fn render(markdown: &str, base: &str, current: &str) -> Rendered {
                 output.push(Event::Start(Tag::Heading {
                     level: *level,
                     id: Some(CowStr::from(anchor)),
-                    classes: classes.clone(),
-                    attrs: attrs.clone(),
+                    // Only the id survives. Classes and attributes such as `onclick` would let a guide run script.
+                    classes: Vec::new(),
+                    attrs: Vec::new(),
                 }));
             }
             Event::Html(value) | Event::InlineHtml(value) => output.push(Event::Text(value.clone())),
@@ -203,6 +199,16 @@ mod tests {
         assert!(rendered.html.contains("id=\"setup-1\""));
         assert_eq!(rendered.headings.len(), 3);
         assert_eq!(rendered.headings[1].text, "Setup");
+    }
+
+    #[test]
+    fn heading_attributes_cannot_add_handlers_or_classes() {
+        let rendered = render("# Hi {onclick=alert(1) .x #custom}", "/docs", "");
+
+        assert!(rendered.html.contains("<h1 id=\"custom\">"), "{}", rendered.html);
+        assert!(!rendered.html.contains("onclick"));
+        assert!(!rendered.html.contains("class="));
+        assert_eq!(rendered.headings[0].id, "custom");
     }
 
     #[test]

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+Security fixes.
+
+- Heading attributes such as `# Title {onclick=...}` could add event handlers and classes to a rendered heading. Only a custom `{#id}` is kept now.
+- Symlinks in the content folder are no longer followed, so a link can't loop back up the tree or publish Markdown from outside the folder.
+
 ## 0.1.0
 
 First release.

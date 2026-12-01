@@ -240,7 +240,15 @@ fn markdown_files(directory: &Path, into: &mut Vec<PathBuf>) {
             continue;
         }
 
-        if path.is_dir() {
+        // Symlinks are skipped, so a link can't loop back up the tree or publish files from outside the folder.
+        let Ok(kind) = entry.file_type() else {
+            continue;
+        };
+        if kind.is_symlink() {
+            continue;
+        }
+
+        if kind.is_dir() {
             markdown_files(&path, into);
         } else if path.extension().is_some_and(|extension| extension == "md") {
             into.push(path);
@@ -477,6 +485,31 @@ pub fn internal_slug(current: &str, destination: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(unix)]
+    #[test]
+    fn symlinks_are_not_followed() {
+        let root = std::env::temp_dir().join(format!("laravel-docs-symlinks-{}", std::process::id()));
+        let outside = std::env::temp_dir().join(format!("laravel-docs-outside-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let _ = fs::remove_dir_all(&outside);
+        fs::create_dir_all(root.join("guide")).unwrap();
+        fs::create_dir_all(&outside).unwrap();
+        fs::write(root.join("index.md"), "# Home").unwrap();
+        fs::write(root.join("guide/page.md"), "# Page").unwrap();
+        fs::write(outside.join("secret.md"), "# Secret").unwrap();
+        std::os::unix::fs::symlink(&root, root.join("guide/loop")).unwrap();
+        std::os::unix::fs::symlink(&outside, root.join("leak")).unwrap();
+        std::os::unix::fs::symlink(outside.join("secret.md"), root.join("linked.md")).unwrap();
+
+        let mut slugs: Vec<String> = catalog(&root).pages.iter().map(|page| page.slug.clone()).collect();
+        slugs.sort();
+
+        assert_eq!(slugs, ["", "guide/page"]);
+
+        let _ = fs::remove_dir_all(&root);
+        let _ = fs::remove_dir_all(&outside);
+    }
 
     #[test]
     fn humanizes_slugs() {

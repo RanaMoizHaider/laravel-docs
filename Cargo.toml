@@ -1,6 +1,6 @@
 [package]
 name = "laravel-docs"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 description = "A documentation site and API reference for Laravel Rust applications: Markdown guides, an OpenAPI document built from your routes, and plain-text pages for AI agents"

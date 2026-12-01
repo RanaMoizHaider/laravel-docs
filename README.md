@@ -80,7 +80,7 @@ order: 1
 | `hidden` | `true` leaves the page out of the sidebar, `llms.txt` and the Markdown twins. The HTML page still opens |
 | `redirect` | Send visitors to this URL instead of showing the page |
 
-Link to other guides with relative file links such as `[configuration](config.md)`. They become page URLs. Raw HTML in a guide is shown as text, never run. Edits show up on the next request, with no restart.
+Link to other guides with relative file links such as `[configuration](config.md)`. They become page URLs. Raw HTML in a guide is shown as text, never run, and symlinks in the docs folder are ignored. Edits show up on the next request, with no restart.
 
 Run `cargo run -- docs:check` in CI to catch broken links, bad front matter and an invalid OpenAPI document.
 
