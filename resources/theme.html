@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+{{description}}{{alternate}}<style>{{css}}</style>
+</head>
+<body class="{{body_class}}">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="top-row">
+    <a class="brand" href="{{home}}">{{site}}</a>
+    <nav class="top-links" aria-label="Machine-readable">{{machine_links}}</nav>
+  </div>
+  {{tabs}}
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Documentation">{{nav}}</nav>
+  <main id="content" class="main">
+    <article class="prose">{{content}}</article>
+    {{pager}}
+  </main>
+  <aside class="toc" aria-label="On this page">{{toc}}</aside>
+</div>
+</body>
+</html>

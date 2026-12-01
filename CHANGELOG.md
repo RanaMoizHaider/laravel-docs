@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0
+
+First release.
+
+- Markdown guides from a folder: front matter (`title`, `description`, `order`, `hidden`, `redirect`), nested sections with `_index.md`, sidebar, table of contents, previous and next links, anchors, relative `.md` links, and changes picked up without a restart.
+- One embedded theme with light and dark modes, a skip link and visible focus styles. No JavaScript, no CDN.
+- An API reference built from the route table: `docs:openapi` writes an OpenAPI 3.1 document, `/docs/openapi.json` serves it and `/docs/api` shows it, in the same sidebar as the guides.
+- Markdown pages for AI agents, opt in with `DOCS_MARKDOWN`: `{page}.md`, `llms.txt` and `llms-full.txt`.
+- `docs:check` and `make:doc` commands.
+- Local-only gate by default, replaceable.
