@@ -12,7 +12,7 @@ repository = "https://github.com/RanaMoizHaider/laravel-docs"
 include = ["src/**/*", "resources/**/*", "tests/**/*", "README.md", "RUSTDOC.md", "LICENSE.md", "CHANGELOG.md"]
 
 [dependencies]
-laravel-rust = "^0.1.1"
+laravel-rust = "^0.3"
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
