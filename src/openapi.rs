@@ -56,7 +56,11 @@ pub fn generate(routes: &[RouteSpec], options: &Options) -> Value {
     for route in routes {
         let path = normalize(&route.uri);
 
-        if is_under(&path, &docs_prefix) || include.as_ref().is_some_and(|prefix| !is_under(&path, prefix)) {
+        // Framework-internal routes such as the fallback `laravel::routing::table::not_found` are noise in the document.
+        if route.handler.starts_with("laravel::")
+            || is_under(&path, &docs_prefix)
+            || include.as_ref().is_some_and(|prefix| !is_under(&path, prefix))
+        {
             continue;
         }
 
@@ -391,6 +395,20 @@ mod tests {
         settings.include = None;
 
         let document = generate(&routes, &settings);
+
+        assert!(document["paths"].as_object().unwrap().is_empty());
+    }
+
+    #[test]
+    fn framework_internal_routes_are_never_documented() {
+        let routes = [route(
+            &["GET"],
+            "/api/{fallback}",
+            "laravel::routing::table::not_found",
+            &[],
+        )];
+
+        let document = generate(&routes, &options());
 
         assert!(document["paths"].as_object().unwrap().is_empty());
     }
