@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0
+
 - `laravel-rust` upgraded to `^0.3`. The framework now registers a fallback route in the route table; framework-internal routes such as `laravel::routing::table::not_found` are no longer documented in the OpenAPI document or the API reference.
 
 ## 0.1.1
