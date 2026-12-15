@@ -13,12 +13,12 @@ A documentation site and API reference for [Laravel Rust](https://laravel.com/ru
 - `docs:openapi`, `docs:check` and `make:doc` commands
 - Local-only by default, no telemetry, no CDN, no Node build: the theme is embedded in the binary
 
-> **Status:** early. It is built against `laravel-rust 0.1.1`, which is itself new, so expect the API to move with the framework. This is an independent community package, not an official Laravel one.
+> **Status:** early. It is built against `laravel-rust 0.3`, which is itself new, so expect the API to move with the framework. This is an independent community package, not an official Laravel one.
 
 ## Requirements
 
 - Rust 1.99 or newer (the framework's own requirement)
-- `laravel-rust = "^0.1.1"`
+- `laravel-rust = "^0.3"`
 - An `APP_KEY`, because the docs use the framework's `web` middleware group. Run `cargo run -- key:generate` if you don't have one
 
 ## Quick start
